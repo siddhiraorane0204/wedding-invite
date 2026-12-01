@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Invitation</title>
+<meta name="theme-color" content="#f7e9ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- 1. ENVELOPE INTRO -->
+<section id="intro">
+  <div class="intro-text">E-invitation for your<br>Wedding 💌</div>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
+    <div class="env-back"></div>
+    <div class="env-letter"><span class="script" id="introNames"></span><small>Tap to open</small></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="seal">❤</div>
+  </div>
+  <p class="tap-hint">Tap the seal</p>
+</section>
+
+<!-- MAIN -->
+<main id="main" hidden>
+
+  <button id="musicBtn" class="fab" aria-label="Toggle music" hidden>♪</button>
+  <button id="shareBtn" class="fab fab2" aria-label="Share">⇪</button>
+
+  <!-- 2. HERO + SCRATCH CARD -->
+  <section class="hero">
+    <div class="floral tl"></div><div class="floral br"></div>
+    <p class="eyebrow reveal">Together with their families</p>
+    <h1 class="script names reveal"><span id="nBride"></span><em>&amp;</em><span id="nGroom"></span></h1>
+    <p class="tagline reveal" id="tagline"></p>
+
+    <div class="scratch-wrap reveal">
+      <div class="scratch-under" id="dateUnder">
+        <small>OUR WEDDING DAY</small>
+        <strong id="dDay">00</strong>
+        <span id="dMonth"></span>
+        <span id="dYearDow"></span>
+      </div>
+      <canvas id="scratch"></canvas>
+      <div class="scratch-hint" id="scratchHint"><span class="finger">☝</span><span id="scratchLabel"></span></div>
+    </div>
+
+    <div class="countdown reveal" id="countdown">
+      <div><b id="cd-d">00</b><span>Days</span></div>
+      <div><b id="cd-h">00</b><span>Hours</span></div>
+      <div><b id="cd-m">00</b><span>Mins</span></div>
+      <div><b id="cd-s">00</b><span>Secs</span></div>
+    </div>
+    <div class="scroll-down">⌄</div>
+  </section>
+
+  <!-- 3. DEAR GUEST SCROLL -->
+  <section class="guest">
+    <div class="scroll-card reveal">
+      <div class="swan">🦢</div>
+      <h2 class="script">Dear Guest</h2>
+      <p id="guestMsg"></p>
+      <p class="sign script" id="family"></p>
+    </div>
+  </section>
+
+  <!-- 4. EVENTS -->
+  <section class="events">
+    <h2 class="section-title reveal">Celebrations</h2>
+    <p class="section-sub reveal">Three beautiful days, one big family</p>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- 5. PHOTO GALLERY -->
+  <section class="gallery">
+    <h2 class="section-title reveal">Photo Gallery</h2>
+    <p class="section-sub reveal">Moments we treasure</p>
+    <div class="carousel reveal" id="carousel">
+      <div class="slides" id="slides"></div>
+      <button class="nav prev" aria-label="Previous">‹</button>
+      <button class="nav next" aria-label="Next">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="polaroids" id="polaroids"></div>
+  </section>
+
+  <!-- 6. STORY -->
+  <section class="story">
+    <h2 class="section-title reveal">Our Story</h2>
+    <div class="story-list" id="storyList"></div>
+  </section>
+
+  <!-- 7. DRESS CODE -->
+  <section class="dress">
+    <h2 class="section-title reveal">Dress Palette</h2>
+    <p class="section-sub reveal">Colours that would make us smile</p>
+    <div class="palette reveal" id="palette"></div>
+  </section>
+
+  <!-- 8. RSVP -->
+  <section class="rsvp">
+    <h2 class="section-title reveal">Will You Join Us?</h2>
+    <p class="section-sub reveal" id="rsvpSub"></p>
+    <form class="rsvp-card reveal" id="rsvpForm">
+      <input id="rName" type="text" placeholder="Your name" required>
+      <select id="rGuests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select>
+      <div class="chips" id="rEvents"></div>
+      <textarea id="rNote" rows="2" placeholder="Wishes for the couple (optional)"></textarea>
+      <button type="submit" class="btn">Send RSVP on WhatsApp</button>
+    </form>
+    <div class="contacts" id="contacts"></div>
+  </section>
+
+  <footer>
+    <p class="script big" id="footNames"></p>
+    <p id="hashtag"></p>
+    <small>Made with ❤ — see you soon!</small>
+  </footer>
+</main>
+
+<div id="lightbox" hidden><button class="close" aria-label="Close">✕</button><img alt=""><p></p></div>
+<audio id="bgm" loop></audio>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
