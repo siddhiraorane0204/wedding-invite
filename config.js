@@ -5,8 +5,8 @@ window.INVITE = {
   bride: "Darshan",
   groom: "Priti",
   tagline: "Engagement Ceremony",
-  brideParents: "Eldest son of Shri Satyavan Bhagoji Raorane",
-  groomParents: "Second daughter of Shri Pandurang Ramji Mohite",
+  brideParents: " son of Shri Satyavan Bhagoji Raorane",
+  groomParents: " daughter of Shri Pandurang Ramji Mohite",
   guestMessage:
     "With the blessings of our elders, we joyfully invite you and your family to our Engagement Ceremony. Your presence and blessings will make our celebration truly complete.",
   familyNames: "With love — The Raorane & Mohite Families",
