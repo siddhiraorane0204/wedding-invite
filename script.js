@@ -8,7 +8,7 @@ const fmtDate = d => `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]
 const wedding = new Date(C.weddingDateTime);
 
 /* ---------- Fill text ---------- */
-document.title = `${C.bride} & ${C.groom} | Wedding Invitation`;
+document.title = `${C.bride} & ${C.groom} | Engagement Invitation`;
 $("#introNames").textContent = `${C.bride} & ${C.groom}`;
 $("#nBride").textContent = C.bride; $("#nGroom").textContent = C.groom;
 $("#tagline").textContent = C.tagline;
@@ -20,7 +20,8 @@ $("#dMonth").textContent = MONTHS[wedding.getMonth()];
 $("#dYearDow").textContent = `${wedding.getFullYear()} · ${DAYS[wedding.getDay()].toUpperCase()}`;
 $("#footNames").textContent = `${C.bride} & ${C.groom}`;
 $("#hashtag").textContent = C.hashtag;
-$("#rsvpSub").textContent = `Kindly reply by ${C.rsvpDeadline}`;
+$("#parents").innerHTML = `${C.brideParents}<br>${C.groomParents}`;
+
 
 /* ---------- Envelope ---------- */
 const env = $("#envelope");
@@ -99,7 +100,7 @@ C.events.forEach(ev => {
   const s = new Date(ev.start), el = document.createElement("article");
   el.className = "ev reveal";
   el.innerHTML = `<div class="ico">${ev.icon}</div><h3>${ev.title}</h3><div class="sub">${ev.subtitle}</div>
-    <div class="when">${fmtDate(s)}</div><div class="time">${fmtTime(s)} – ${ev.endTime}</div><hr>
+    <div class="when">${fmtDate(s)}</div><div class="time">${fmtTime(s)}${ev.endTime ? " – " + ev.endTime : ""}</div><hr>
     <div class="venue">${ev.venue}</div><div class="addr">${ev.address}</div>
     <span class="dress">👗 ${ev.dress}</span><p class="note">${ev.note}</p>
     <div class="actions"><a class="btn" target="_blank" rel="noopener" href="${ev.map}">Open Map</a><button class="btn ghost" type="button">Add to Calendar</button></div>`;
@@ -112,8 +113,6 @@ const slides = $("#slides"), dots = $("#dots");
 C.photos.forEach((p,i) => {
   slides.insertAdjacentHTML("beforeend", `<div class="slide"><img src="${p.src}" alt="${p.caption}" loading="lazy"><div class="cap">${p.caption}</div></div>`);
   dots.insertAdjacentHTML("beforeend","<i></i>");
-  const rot = (i%2? 1:-1)*(2+Math.random()*3);
-  $("#polaroids").insertAdjacentHTML("beforeend", `<div class="pol reveal" style="--r:${rot}deg" data-i="${i}"><img src="${p.src}" alt="" loading="lazy"><span>${p.caption.split(" ").slice(0,3).join(" ")}</span></div>`);
 });
 let cur = 0, timer;
 const S = [...document.querySelectorAll(".slide")], D = [...dots.children];
@@ -124,21 +123,8 @@ document.querySelector(".next").onclick = () => go(cur+1);
 let sx = null; const car = $("#carousel");
 car.addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
 car.addEventListener("touchend", e => { if(sx===null) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx)>40) go(cur + (dx<0?1:-1)); sx=null; });
-const lb = $("#lightbox");
-$("#polaroids").addEventListener("click", e => { const p = e.target.closest(".pol"); if(!p) return; const ph = C.photos[p.dataset.i]; lb.querySelector("img").src = ph.src; lb.querySelector("p").textContent = ph.caption; lb.hidden = false; });
-lb.addEventListener("click", () => lb.hidden = true);
 
-/* ---------- Story / palette / RSVP ---------- */
-C.story.forEach(s => $("#storyList").insertAdjacentHTML("beforeend", `<div class="st reveal"><b>${s.year}</b><p>${s.text}</p></div>`));
-C.palette.forEach((c,i) => $("#palette").insertAdjacentHTML("beforeend", `<i style="background:${c};animation-delay:${i*.25}s"></i>`));
-C.events.forEach(ev => $("#rEvents").insertAdjacentHTML("beforeend", `<label><input type="checkbox" value="${ev.title}" checked>${ev.icon} ${ev.title}</label>`));
-C.contacts.forEach(c => $("#contacts").insertAdjacentHTML("beforeend", `<a href="tel:${c.phone}">📞 ${c.name} — ${c.phone}</a>`));
-$("#rsvpForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const evs = [...document.querySelectorAll("#rEvents input:checked")].map(i=>i.value).join(", ") || "—";
-  const msg = `Hello! This is ${$("#rName").value}. I'll be attending: ${evs}. Guests: ${$("#rGuests").value}.${$("#rNote").value ? "\nWishes: "+$("#rNote").value : ""}\n${C.hashtag}`;
-  window.open(`https://wa.me/${C.rsvpWhatsApp}?text=${encodeURIComponent(msg)}`, "_blank");
-});
+$("#invitedBy").textContent = C.invitedBy;
 
 /* ---------- Music & share ---------- */
 const bgm = $("#bgm"), mb = $("#musicBtn");
@@ -167,3 +153,4 @@ function burst(x,y,n){ for(let i=0;i<n;i++) parts.push(mk(x,y,true)); }
   requestAnimationFrame(loop);
 })();
 })();
+C.contacts.forEach(c => $("#contacts").insertAdjacentHTML("beforeend", `<a href="tel:${c.phone}">📞 ${c.phone}</a>`));

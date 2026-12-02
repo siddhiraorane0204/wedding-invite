@@ -16,7 +16,7 @@
 
 <!-- 1. ENVELOPE INTRO -->
 <section id="intro">
-  <div class="intro-text">E-invitation for your<br>Wedding 💌</div>
+  <div class="intro-text">E-invitation for our<br>Engagement 💌</div>
   <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
     <div class="env-back"></div>
     <div class="env-letter"><span class="script" id="introNames"></span><small>Tap to open</small></div>
@@ -38,11 +38,12 @@
     <div class="floral tl"></div><div class="floral br"></div>
     <p class="eyebrow reveal">Together with their families</p>
     <h1 class="script names reveal"><span id="nBride"></span><em>&amp;</em><span id="nGroom"></span></h1>
+    <p class="parents reveal" id="parents"></p>
     <p class="tagline reveal" id="tagline"></p>
 
     <div class="scratch-wrap reveal">
       <div class="scratch-under" id="dateUnder">
-        <small>OUR WEDDING DAY</small>
+        <small>OUR ENGAGEMENT DAY</small>
         <strong id="dDay">00</strong>
         <span id="dMonth"></span>
         <span id="dYearDow"></span>
@@ -72,8 +73,8 @@
 
   <!-- 4. EVENTS -->
   <section class="events">
-    <h2 class="section-title reveal">Celebrations</h2>
-    <p class="section-sub reveal">Three beautiful days, one big family</p>
+    <h2 class="section-title reveal">Join Us</h2>
+    <p class="section-sub reveal">One beautiful evening, one big family</p>
     <div class="timeline" id="timeline"></div>
   </section>
 
@@ -87,34 +88,13 @@
       <button class="nav next" aria-label="Next">›</button>
       <div class="dots" id="dots"></div>
     </div>
-    <div class="polaroids" id="polaroids"></div>
   </section>
 
-  <!-- 6. STORY -->
-  <section class="story">
-    <h2 class="section-title reveal">Our Story</h2>
-    <div class="story-list" id="storyList"></div>
-  </section>
-
-  <!-- 7. DRESS CODE -->
-  <section class="dress">
-    <h2 class="section-title reveal">Dress Palette</h2>
-    <p class="section-sub reveal">Colours that would make us smile</p>
-    <div class="palette reveal" id="palette"></div>
-  </section>
-
-  <!-- 8. RSVP -->
-  <section class="rsvp">
-    <h2 class="section-title reveal">Will You Join Us?</h2>
-    <p class="section-sub reveal" id="rsvpSub"></p>
-    <form class="rsvp-card reveal" id="rsvpForm">
-      <input id="rName" type="text" placeholder="Your name" required>
-      <select id="rGuests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select>
-      <div class="chips" id="rEvents"></div>
-      <textarea id="rNote" rows="2" placeholder="Wishes for the couple (optional)"></textarea>
-      <button type="submit" class="btn">Send RSVP on WhatsApp</button>
-    </form>
-    <div class="contacts" id="contacts"></div>
+    <!-- INVITED BY -->
+  <section class="invitedby">
+    <h2 class="section-title reveal">Invitation From</h2>
+    <p class="families script reveal" id="invitedBy"></p>
+    <div class="contacts reveal" id="contacts"></div>
   </section>
 
   <footer>
